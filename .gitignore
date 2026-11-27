@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.uv-cache/
+
+# Datos descargados (~2.2 GB de EMNIST)
+data/
+
+# Pesos entrenados y temporales de ejecución
+*.npz
+.tmp_pesos_*.npz
+predicciones_emnist.png
+
+# Cuadernos y cachés de herramientas
+__marimo__/
+.ipynb_checkpoints/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
