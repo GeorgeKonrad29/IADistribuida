@@ -340,14 +340,15 @@ if __name__ == "__main__":
         print("     pip install torch torchvision\n")
         sys.exit(1)
 
-    os.makedirs("./data", exist_ok=True)
+    ruta_datos = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+    os.makedirs(ruta_datos, exist_ok=True)
 
     print("Cargando EMNIST (Balanced - 47 clases)...")
     print("(Nota: La primera vez descargará el archivo gzip.zip de ~535MB desde los servidores de NIST)")
 
     try:
-        train_raw = torchvision.datasets.EMNIST(root='./data', split='balanced', train=True, download=True)
-        test_raw  = torchvision.datasets.EMNIST(root='./data', split='balanced', train=False, download=True)
+        train_raw = torchvision.datasets.EMNIST(root=ruta_datos, split='balanced', train=True, download=True)
+        test_raw  = torchvision.datasets.EMNIST(root=ruta_datos, split='balanced', train=False, download=True)
     except Exception as e:
         print(f"\n[ERROR al descargar o leer EMNIST]: {e}")
         print("\nSugerencia: El servidor de NIST (biometrics.nist.gov) suele fallar o dar timeout.")

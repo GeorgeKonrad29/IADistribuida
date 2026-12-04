@@ -21,7 +21,7 @@ set -e
 IP_REMOTA="${1:-192.168.1.57}"
 USUARIO="${2:-george}"
 RUTA_LOCAL="$(cd "$(dirname "$0")"; pwd)"
-RUTA_REMOTA="/home/${USUARIO}/Desktop/IADistribuida"
+RUTA_REMOTA="/home/${USUARIO}/Desktop/IADistribuida/emnist"
 MI_IP_TS="$(tailscale ip -4 2>/dev/null | head -n1 || echo '100.A.B.C')"
 
 echo "======================================================================"
@@ -94,7 +94,7 @@ ssh "${USUARIO}@${IP_REMOTA}" bash << 'REMOTE_SCRIPT'
     fi
     echo "  ✓ uv: $(uv --version)"
 
-    cd ~/Desktop/IADistribuida
+    cd ~/Desktop/IADistribuida/emnist
     echo "  → Preparando entorno ligero (solo numpy)..."
     uv run lanzar_p2p.py --help > /dev/null
     echo "  ✓ Entorno uv listo."
@@ -105,7 +105,7 @@ echo "[3/3] Verificando importaciones y carga rápida de EMNIST en la VM..."
 ssh "${USUARIO}@${IP_REMOTA}" bash << 'VERIFY_SCRIPT'
     set -e
     export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
-    cd ~/Desktop/IADistribuida
+    cd ~/Desktop/IADistribuida/emnist
     uv run --with numpy python -c "
 import os
 os.environ['OMP_NUM_THREADS'] = '1'
@@ -125,9 +125,11 @@ echo "======================================================================"
 echo "  ✓ VM ARCH LISTA PARA ENTRAR Y SALIR LIBREMENTE DE LA RED P2P"
 echo ""
 echo "  En tu PC principal:"
+echo "    cd ${RUTA_LOCAL}"
 echo "    uv run lanzar_p2p.py --procesos 2 --semillas ${IP_CLUSTER_VM}:5001 --epochs 3"
 echo ""
 echo "  En la VM (puedes arrancarla y cerrarla cuando quieras con Ctrl+C):"
+echo "    cd ~/Desktop/IADistribuida/emnist"
 echo "    ~/.local/bin/uv run lanzar_p2p.py --procesos 2 --semillas ${MI_IP_TS}:5001 --epochs 3"
 echo ""
 echo "======================================================================"
